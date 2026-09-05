@@ -1,0 +1,45 @@
+---
+import socials from '../data/socials.json';
+
+const channels = [
+  { label: 'Discord', value: 'Serveur communautaire', href: socials.discord },
+  { label: 'TikTok', value: 'Démos & coulisses', href: socials.tiktok },
+  { label: 'GitHub', value: 'Code & expérimentations', href: socials.github },
+  { label: 'Tebex', value: 'Boutique de scripts', href: socials.tebex }
+];
+---
+
+<section id="contact" class="section border-t border-border" aria-labelledby="contact-title">
+  <div class="container-px">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title" class="heading">Travaillons ensemble</h2>
+    <p class="mt-4 max-w-2xl text-muted">
+      Besoin d'un script sur mesure ou d'une question sur un produit Agent Store ? Le plus rapide
+      reste Discord, mais tous les canaux sont ouverts.
+    </p>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2">
+      {
+        channels.map((channel) => (
+          <a
+            class="card group flex items-center justify-between p-5 hover:border-brand/60"
+            href={channel.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              <span class="block font-semibold">{channel.label}</span>
+              <span class="block text-sm text-muted">{channel.value}</span>
+            </span>
+            <span class="text-muted transition-colors group-hover:text-brand-light" aria-hidden="true">
+              &rarr;
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-sm text-muted">
+      Ou par e-mail :
+      <a class="link-muted" href={`mailto:${socials.email}`}>{socials.email}</a>
+    </p>
+  </div>
+</section>

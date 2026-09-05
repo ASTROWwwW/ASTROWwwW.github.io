@@ -1,0 +1,34 @@
+---
+import timeline from '../data/timeline.json';
+---
+
+<section id="parcours" class="section border-t border-border" aria-labelledby="parcours-title">
+  <div class="container-px">
+    <p class="eyebrow">Parcours</p>
+    <h2 id="parcours-title" class="heading">De la NSI au post-bac</h2>
+    <p class="mt-4 max-w-2xl text-muted">
+      Un parcours qui mêle pratique autodidacte du développement et formation académique.
+    </p>
+    <ol class="mt-12 space-y-8 border-l border-border pl-6 sm:pl-8">
+      {
+        timeline.map((entry) => (
+          <li class="relative">
+            <span
+              class:list={[
+                'absolute -left-[1.65rem] top-1.5 h-3 w-3 rounded-full ring-4 ring-bg sm:-left-[2.15rem]',
+                entry.current ? 'bg-brand-light' : 'bg-border'
+              ]}
+              aria-hidden="true"
+            />
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand-light">
+              {entry.period}
+              {entry.current && <span class="ml-2 normal-case text-muted">· actuel</span>}
+            </p>
+            <h3 class="mt-1 text-lg font-semibold">{entry.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{entry.detail}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

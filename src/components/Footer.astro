@@ -1,0 +1,33 @@
+---
+import socials from '../data/socials.json';
+
+const year = 2026;
+const links = [
+  { label: 'Discord', href: socials.discord },
+  { label: 'TikTok', href: socials.tiktok },
+  { label: 'GitHub', href: socials.github },
+  { label: 'Tebex', href: socials.tebex }
+];
+---
+
+<footer class="border-t border-border py-10">
+  <div class="container-px flex flex-col items-center justify-between gap-4 sm:flex-row">
+    <p class="text-sm text-muted">&copy; {year} Agent Store — Développeur FiveM &amp; étudiant NSI.</p>
+    <ul class="flex flex-wrap gap-4">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              class="link-muted text-sm"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

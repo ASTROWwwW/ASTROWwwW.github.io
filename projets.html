@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr" class="js">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets · Astrow</title>
+<meta name="description" content="Six projets FiveM signés Astrow : AgentCore, Agent Gate, Agent Admin, Wasteland, ADO et Prop Forge.">
+<meta name="theme-color" content="#2c2056">
+<meta property="og:title" content="Projets · Astrow">
+<meta property="og:description" content="Six projets FiveM nés de vrais blocages : bases de serveur, protection de scripts, outils de création.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="noscript.css"></noscript>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-dc" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.65.42a.22.22 0 0 0-.23.1 40.8 40.8 0 0 0-1.8 3.7 54 54 0 0 0-16.24 0 37.4 37.4 0 0 0-1.82-3.7.23.23 0 0 0-.24-.1A58.3 58.3 0 0 0 10.88 4.9a.2.2 0 0 0-.1.08C1.58 18.73-.94 32.14.29 45.39c0 .07.04.13.09.17a58.8 58.8 0 0 0 17.73 8.96c.09.03.19 0 .24-.08a42 42 0 0 0 3.63-5.9.22.22 0 0 0-.12-.31 38.7 38.7 0 0 1-5.54-2.64.23.23 0 0 1-.02-.38q.56-.42 1.1-.86a.22.22 0 0 1 .23-.03 41.9 41.9 0 0 0 35.69 0 .22.22 0 0 1 .23.03q.53.44 1.1.86a.23.23 0 0 1-.02.38 36.3 36.3 0 0 1-5.54 2.63.22.22 0 0 0-.12.32 47 47 0 0 0 3.62 5.9c.06.08.16.11.25.08a58.6 58.6 0 0 0 17.75-8.96.22.22 0 0 0 .09-.17c1.48-15.32-2.48-28.62-10.5-40.41a.18.18 0 0 0-.09-.09M23.73 37.33c-3.5 0-6.38-3.21-6.38-7.16s2.83-7.15 6.38-7.15c3.58 0 6.43 3.24 6.38 7.15 0 3.95-2.83 7.16-6.38 7.16m23.59 0c-3.5 0-6.38-3.21-6.38-7.16s2.83-7.15 6.38-7.15c3.58 0 6.43 3.24 6.38 7.15 0 3.95-2.8 7.16-6.38 7.16"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="brand" href="index.html" aria-label="Astrow, accueil">
+      <span class="brand__mark" aria-hidden="true">A</span>
+      Astrow
+    </a>
+    <nav class="nav-pill" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="projets.html" class="is-active">Projets</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <div class="wrap">
+      <div class="nav-mobile__inner">
+        <a href="index.html">Accueil</a>
+        <a href="projets.html" class="is-active">Projets</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Projets</span>
+      <h1 class="display t-page" data-split>Six projets, six blocages réglés.</h1>
+      <p class="micro page-hero__lead">
+        Chaque projet ici est né d'un vrai problème, sur mon serveur ou sur celui de quelqu'un
+        que j'accompagnais. Certains sont vendus sur <strong>Agent Store</strong>,
+        les autres sont mes terrains d'essai.
+      </p>
+      <p class="micro micro--sm mt-18">
+        Clique sur un projet pour l'ouvrir en grand.
+      </p>
+    </div>
+  </section>
+
+  <section class="pt-24">
+    <div class="wrap">
+
+      <article class="hl hl--open reveal" id="agentcore"
+        role="button" tabindex="0"
+        data-project="AgentCore"
+        data-kind="Base de serveur complète"
+        data-tag="Produit principal"
+        data-desc="La base qui te fait gagner des mois. Ton logo, tes couleurs, ton identité, et tout ce qu'un serveur attend d'un framework déjà en place. Tu ouvres avec un serveur fini, pas avec un chantier."
+        data-note="C'est le produit sur lequel je passe le plus de temps, parce que c'est celui qui décide si un serveur tient ou pas."
+        data-points='["Prêt le jour de l&#39;ouverture","Une interface cohérente d&#39;un bout à l&#39;autre","Pensé pour la sécurité et la charge","Se configure depuis un panel web, sans redémarrage"]'>
+        <div>
+          <span class="eyebrow">Produit principal</span>
+          <h2 class="hl__title">AgentCore</h2>
+          <p class="micro hl__desc">
+            La base qui te fait gagner des mois. Ton logo, tes couleurs, ton identité,
+            et tout ce qu'un serveur attend d'un framework déjà en place.
+          </p>
+          <p class="hl__tag">Vendu sur Agent Store</p>
+        </div>
+        <ul class="hl__list">
+          <li>Prêt le jour de l'ouverture</li>
+          <li>Une interface cohérente d'un bout à l'autre</li>
+          <li>Pensé pour la sécurité et la charge</li>
+          <li>Se configure depuis un panel web, sans redémarrage</li>
+        </ul>
+      </article>
+
+      <div class="rows">
+
+        <article class="row row--open reveal" id="gate"
+          role="button" tabindex="0"
+          data-project="Agent Gate"
+          data-kind="Protection de scripts"
+          data-tag="Produit"
+          data-desc="Des semaines de travail ne devraient pas finir gratuitement sur un forum. Gate verrouille tes scripts et rend leur copie inutilisable ailleurs."
+          data-note="L'objectif n'est pas de rendre le vol difficile, mais de le rendre inutile.">
+          <div>
+            <h3 class="row__name">Agent Gate</h3>
+            <span class="row__kind">Protection de scripts</span>
+          </div>
+          <p class="row__desc">
+            Des semaines de travail ne devraient pas finir gratuitement sur un forum.
+            Gate verrouille tes scripts et rend leur copie inutilisable ailleurs.
+          </p>
+          <div class="tags">
+            <span class="tag">Produit</span>
+            <svg class="ico ico--18 row__go" aria-hidden="true"><use href="#i-arr"/></svg>
+          </div>
+        </article>
+
+        <article class="row row--open reveal" data-delay="60" id="admin"
+          role="button" tabindex="0"
+          data-project="Agent Admin"
+          data-kind="Menu d'administration"
+          data-tag="Produit"
+          data-desc="Joueurs, véhicules, sanctions et historique réunis dans un seul menu clair. Tu modères sans jamais quitter la partie."
+          data-note="Pensé pour que la modération ne casse pas l'immersion de celui qui modère.">
+          <div>
+            <h3 class="row__name">Agent Admin</h3>
+            <span class="row__kind">Menu d'administration</span>
+          </div>
+          <p class="row__desc">
+            Joueurs, véhicules, sanctions et historique réunis dans un seul menu clair.
+            Tu modères sans jamais quitter la partie.
+          </p>
+          <div class="tags">
+            <span class="tag">Produit</span>
+            <svg class="ico ico--18 row__go" aria-hidden="true"><use href="#i-arr"/></svg>
+          </div>
+        </article>
+
+        <article class="row row--open reveal" data-delay="120" id="wasteland"
+          role="button" tabindex="0"
+          data-project="Wasteland"
+          data-kind="Framework post-apocalyptique"
+          data-tag="Projet perso"
+          data-desc="Survie, mort permanente, infection. Un monde où chaque décision coûte quelque chose, construit de zéro et hors des cadres habituels."
+          data-note="Mon terrain d'essai pour des mécaniques qu'aucun framework classique ne permet.">
+          <div>
+            <h3 class="row__name">Wasteland</h3>
+            <span class="row__kind">Framework post-apocalyptique</span>
+          </div>
+          <p class="row__desc">
+            Survie, mort permanente, infection. Un monde où chaque décision coûte quelque chose,
+            construit de zéro.
+          </p>
+          <div class="tags">
+            <span class="tag">Projet perso</span>
+            <svg class="ico ico--18 row__go" aria-hidden="true"><use href="#i-arr"/></svg>
+          </div>
+        </article>
+
+        <article class="row row--open reveal" data-delay="180" id="ado"
+          role="button" tabindex="0"
+          data-project="ADO"
+          data-kind="Framework PvP"
+          data-tag="Projet perso"
+          data-desc="Une base pour les serveurs qui préfèrent l'adrénaline au roleplay lent. Combat, survie, rythme."
+          data-note="Pour les communautés qui veulent de l'action dès la première minute.">
+          <div>
+            <h3 class="row__name">ADO</h3>
+            <span class="row__kind">Framework PvP</span>
+          </div>
+          <p class="row__desc">
+            Une base pour les serveurs qui préfèrent l'adrénaline au roleplay lent.
+            Combat, survie, rythme.
+          </p>
+          <div class="tags">
+            <span class="tag">Projet perso</span>
+            <svg class="ico ico--18 row__go" aria-hidden="true"><use href="#i-arr"/></svg>
+          </div>
+        </article>
+
+        <article class="row row--open reveal" data-delay="240" id="propforge"
+          role="button" tabindex="0"
+          data-project="Prop Forge"
+          data-kind="Outil de création d'objets"
+          data-tag="Outil"
+          data-desc="Un modèle 3D entre, un objet prêt pour FiveM sort. Le mapping devient accessible sans passer des heures dans des outils obscurs."
+          data-note="Né d'une frustration simple : passer plus de temps sur l'outil que sur la création.">
+          <div>
+            <h3 class="row__name">Prop Forge</h3>
+            <span class="row__kind">Outil de création d'objets</span>
+          </div>
+          <p class="row__desc">
+            Un modèle 3D entre, un objet prêt pour FiveM sort.
+            Le mapping devient accessible sans passer des heures dans des outils obscurs.
+          </p>
+          <div class="tags">
+            <span class="tag">Outil</span>
+            <svg class="ico ico--18 row__go" aria-hidden="true"><use href="#i-arr"/></svg>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <span class="eyebrow">Sur mesure</span>
+          <h2 class="display t-cta cta__title">Il te manque encore quelque chose ?</h2>
+          <p class="micro cta__desc">
+            Si aucun de ces projets ne colle, c'est peut-être le prochain.
+            Décris ton besoin sur le Discord, <strong>je réponds dans la journée</strong>.
+          </p>
+          <div class="cta__actions">
+            <a class="btn btn--primary btn--lg" href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">
+              <svg class="ico ico--dc" aria-hidden="true"><use href="#i-dc"/></svg>
+              Rejoindre le Discord
+            </a>
+            <a class="btn btn--outline btn--lg" href="contact.html">Décrire mon besoin</a>
+          </div>
+        </div>
+        <div class="cta__art" aria-hidden="true">
+          <svg viewBox="0 0 71 55" aria-hidden="true"><use href="#i-dc"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__bar">
+    <span>Astrow · Développeur FiveM</span>
+    <nav class="ftr__links" aria-label="Liens de pied de page">
+      <a href="projets.html">Projets</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/ASTROWwwW" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span data-year>2026</span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

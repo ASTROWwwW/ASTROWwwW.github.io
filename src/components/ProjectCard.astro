@@ -1,0 +1,78 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  stack: string[];
+  category: string;
+  image?: string;
+  tebex?: string;
+  demo?: string;
+  repo?: string;
+  featured?: boolean;
+}
+
+const { title, description, stack, category, image, tebex, demo, repo, featured } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+const imageSrc = image ? withBase(image) : undefined;
+
+const links = [
+  { href: tebex, label: 'Tebex' },
+  { href: demo, label: 'Démo' },
+  { href: repo, label: 'Code' }
+].filter((link): link is { href: string; label: string } => Boolean(link.href));
+---
+
+<article class="card flex h-full flex-col overflow-hidden hover:border-brand/60">
+  <div class="aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-2">
+    {
+      imageSrc ? (
+        <img
+          src={imageSrc}
+          alt={`Aperçu du projet ${title}`}
+          width="1200"
+          height="675"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      ) : (
+        <div
+          class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-dark via-surface-2 to-bg"
+          aria-hidden="true"
+        >
+          <span class="text-3xl font-bold tracking-tight text-brand-light/80">AS</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex items-center justify-between gap-3">
+      <span class="tag border-brand/40 text-brand-light">{category}</span>
+      {featured && <span class="text-xs font-semibold uppercase tracking-wide text-muted">À la une</span>}
+    </div>
+    <h3 class="mt-4 text-xl font-semibold tracking-tight">{title}</h3>
+    <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies utilisées">
+      {stack.map((tech) => <li class="tag">{tech}</li>)}
+    </ul>
+    {
+      links.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
+          {links.map((link) => (
+            <a
+              class="btn-ghost px-4 py-2 text-xs"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+              <span class="sr-only"> — {title} (nouvel onglet)</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>
