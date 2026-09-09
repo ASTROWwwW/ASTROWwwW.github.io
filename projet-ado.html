@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" class="js">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADO · Astrow</title>
+<meta name="description" content="Une base pour les serveurs qui préfèrent l'adrénaline au roleplay lent.">
+<meta name="theme-color" content="#0a0912">
+<meta property="og:title" content="ADO · Astrow">
+<meta property="og:description" content="Une base pour les serveurs qui préfèrent l'adrénaline au roleplay lent.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="noscript.css"></noscript>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-dc" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.65.42a.22.22 0 0 0-.23.1 40.8 40.8 0 0 0-1.8 3.7 54 54 0 0 0-16.24 0 37.4 37.4 0 0 0-1.82-3.7.23.23 0 0 0-.24-.1A58.3 58.3 0 0 0 10.88 4.9a.2.2 0 0 0-.1.08C1.58 18.73-.94 32.14.29 45.39c0 .07.04.13.09.17a58.8 58.8 0 0 0 17.73 8.96c.09.03.19 0 .24-.08a42 42 0 0 0 3.63-5.9.22.22 0 0 0-.12-.31 38.7 38.7 0 0 1-5.54-2.64.23.23 0 0 1-.02-.38q.56-.42 1.1-.86a.22.22 0 0 1 .23-.03 41.9 41.9 0 0 0 35.69 0 .22.22 0 0 1 .23.03q.53.44 1.1.86a.23.23 0 0 1-.02.38 36.3 36.3 0 0 1-5.54 2.63.22.22 0 0 0-.12.32 47 47 0 0 0 3.62 5.9c.06.08.16.11.25.08a58.6 58.6 0 0 0 17.75-8.96.22.22 0 0 0 .09-.17c1.48-15.32-2.48-28.62-10.5-40.41a.18.18 0 0 0-.09-.09M23.73 37.33c-3.5 0-6.38-3.21-6.38-7.16s2.83-7.15 6.38-7.15c3.58 0 6.43 3.24 6.38 7.15 0 3.95-2.83 7.16-6.38 7.16m23.59 0c-3.5 0-6.38-3.21-6.38-7.16s2.83-7.15 6.38-7.15c3.58 0 6.43 3.24 6.38 7.15 0 3.95-2.8 7.16-6.38 7.16"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5"/></symbol>
+</svg>
+<header class="hdr">
+  <div class="wrap hdr__bar">
+    <a class="brand" href="index.html" aria-label="Astrow, accueil">
+      <span class="brand__mark" aria-hidden="true">A</span>
+      <span class="brand__text">Astrow</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="projets.html" class="is-active" aria-current="page">Travaux</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm hdr__cta" href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">
+      <svg class="ico ico--dc" aria-hidden="true"><use href="#i-dc"/></svg>
+      Discord
+    </a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <div class="wrap nav-mobile__inner">
+        <a href="index.html">Accueil</a>
+        <a href="projets.html" class="is-active" aria-current="page">Travaux</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      <a href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section class="phero phero--case">
+    <div class="wrap">
+      <p class="crumb"><a href="projets.html">Travaux</a><span aria-hidden="true">/</span><span>ADO</span></p>
+      <h1 class="phero__title">ADO</h1>
+      <p class="phero__lead">Tous les serveurs ne veulent pas d'une ville. ADO est une base tournée combat, survie et rythme, où le joueur est dans l'action dès la première minute.</p>
+    </div>
+  </section>
+
+
+
+  <section class="band band--top">
+    <div class="wrap case">
+      <div class="case__body">
+      <section class="case__section reveal">
+        <h2 class="case__h2">Le parti pris</h2>
+        <p>Pas de métier, pas de banque, pas de vingt minutes avant de jouer. Le temps entre la connexion et la première décision intéressante est la seule métrique qui compte.</p>
+
+      </section>
+      </div>
+      <aside class="case__meta reveal" aria-label="Informations">
+        <dl>
+          <div><dt>Type</dt><dd>Framework PvP</dd></div>
+          <div><dt>Catégorie</dt><dd>Projet perso</dd></div>
+          <div><dt>Rôle</dt><dd>Conception, développement</dd></div>
+          <div><dt>État</dt><dd>Terrain d'essai</dd></div>
+          <div><dt>Stack</dt><dd><span class="chip">Lua</span><span class="chip">SQL</span></dd></div>
+        </dl>
+        <a class="btn btn--outline btn--full" href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">En parler sur Discord</a>
+      </aside>
+    </div>
+  </section>
+
+
+
+  <section class="band">
+    <div class="wrap pager">
+      <a class="pager__item pager__item--prev" href="projet-wasteland.html">
+        <span class="pager__label">Précédent</span>
+        <span class="pager__name">Wasteland</span>
+      </a>
+      <a class="pager__item pager__item--next" href="projet-agentui.html">
+        <span class="pager__label">Suivant</span>
+        <span class="pager__name">AgentUI</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr__bar">
+    <span class="ftr__id">Astrow · Développeur FiveM</span>
+    <nav class="ftr__links" aria-label="Liens de pied de page">
+      <a href="projets.html">Travaux</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://discord.gg/6gHV4xZyB" target="_blank" rel="noopener">Discord</a>
+      <a href="https://github.com/ASTROWwwW" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="ftr__year" data-year>2026</span>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

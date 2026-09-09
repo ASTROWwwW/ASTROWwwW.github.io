@@ -4,14 +4,5 @@
   transform: none !important;
   transition: none !important;
 }
-.display .ch {
-  opacity: 1;
-  transform: none;
-}
-.row--open,
-.hl--open {
-  cursor: default;
-}
-.row--open .row__go {
-  display: none;
-}
+
+.is-zoomable { cursor: default; }
