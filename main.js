@@ -39,6 +39,24 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* Halo qui suit le curseur sur les panneaux de verre */
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".wcard, .idcard").forEach(function (card) {
+      var frame = null;
+      card.addEventListener("pointermove", function (e) {
+        if (frame) return;
+        var x = e.clientX;
+        var y = e.clientY;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (x - r.left) + "px");
+          card.style.setProperty("--my", (y - r.top) + "px");
+        });
+      });
+    });
+  }
+
   /* Menu mobile */
   var burger = document.querySelector(".burger");
   var mobile = document.querySelector(".nav-mobile");

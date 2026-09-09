@@ -121,6 +121,7 @@ function page({ file, title, description, active, main }) {
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
 ${SPRITE}
 ${header(active)}
 <main id="contenu">
@@ -219,11 +220,13 @@ function buildIndex() {
   </section>
 
   <section class="band band--tight">
-    <div class="wrap facts">
-${facts.map((f, i) => `      <div class="fact reveal"${i ? ` data-delay="${i * 70}"` : ''}>
-        <div class="fact__value">${esc(f.value)}</div>
-        <div class="fact__label">${esc(f.label)}</div>
-      </div>`).join('\n')}
+    <div class="wrap">
+      <div class="facts">
+${facts.map((f, i) => `        <div class="fact reveal"${i ? ` data-delay="${i * 70}"` : ''}>
+          <div class="fact__value">${esc(f.value)}</div>
+          <div class="fact__label">${esc(f.label)}</div>
+        </div>`).join('\n')}
+      </div>
     </div>
   </section>
 
