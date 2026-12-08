@@ -66,6 +66,12 @@
       burger.setAttribute("aria-expanded", String(!open));
       mobile.classList.toggle("is-open", !open);
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || burger.getAttribute("aria-expanded") !== "true") return;
+      burger.setAttribute("aria-expanded", "false");
+      mobile.classList.remove("is-open");
+      burger.focus();
+    });
     mobile.addEventListener("click", function (e) {
       if (e.target.tagName !== "A") return;
       burger.setAttribute("aria-expanded", "false");
@@ -104,13 +110,15 @@
       if (e.target === box || e.target.closest(".lbox__close")) close();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && box.classList.contains("is-open")) close();
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") e.preventDefault();
     });
   }
 
   function open(img) {
     if (!box) build();
-    boxImg.src = img.currentSrc || img.src;
+    boxImg.src = img.src;
     boxImg.alt = img.alt || "";
     var fig = img.closest("figure");
     var cap = fig && fig.querySelector("figcaption");

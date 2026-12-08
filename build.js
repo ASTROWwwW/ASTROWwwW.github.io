@@ -36,11 +36,20 @@ function imgSize(rel) {
   return out;
 }
 
-function img(src, alt, cls, eager) {
+const HALF = '(max-width: 860px) 100vw, 530px';
+const FULL = '(max-width: 1140px) 100vw, 1060px';
+
+function img(src, alt, cls, { eager, sizes = HALF } = {}) {
   const s = imgSize(src);
-  const dim = s ? ` width="${s.w}" height="${s.h}"` : '';
-  const load = eager ? '' : ' loading="lazy" decoding="async"';
-  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}"${dim}${load}>`;
+  if (!s) throw new Error(`Image introuvable ou illisible : ${src}`);
+  const base = src.replace(/\.jpg$/, '');
+  const variants = (s.w > 720 ? [[`${base}-720.webp`, 720]] : []).concat([[`${base}.webp`, s.w]]);
+  for (const [file] of variants) {
+    if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`Variante WebP absente : ${file}`);
+  }
+  const srcset = variants.map(([file, w]) => `${esc(file)} ${w}w`).join(', ');
+  const load = eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
+  return `<img class="${cls}" src="${esc(base)}.webp" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${s.w}" height="${s.h}"${load}>`;
 }
 
 const NAV = [
@@ -100,8 +109,14 @@ const footer = `<footer class="ftr">
   </div>
 </footer>`;
 
-function page({ file, title, description, active, main }) {
-  const html = `<!DOCTYPE html>
+function page({ file, title, description, active, main, noindex }) {
+  const url = `${site.domain}/${file === 'index.html' ? '' : file}`;
+  const seo = noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
+<meta property="og:url" content="${url}">`;
+  const person = file === 'index.html'
+    ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: site.role, url: `${site.domain}/`, sameAs: [site.github, site.store] }).replace(/</g, '\\u003c')}</script>`
+    : '';
+  let html = `<!DOCTYPE html>
 <html lang="fr" class="js">
 <head>
 <meta charset="UTF-8">
@@ -114,6 +129,12 @@ function page({ file, title, description, active, main }) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:image" content="${site.domain}/public/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+${seo}${person}
 <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -132,6 +153,7 @@ ${footer}
 </body>
 </html>
 `;
+  if (file === '404.html') html = html.replace(/ (href|src)="(?!https?:|mailto:|#|\/)/g, ' $1="/');
   fs.writeFileSync(path.join(ROOT, file), html, 'utf8');
   return file;
 }
@@ -158,11 +180,11 @@ function ctaBlock(title, body) {
   </section>`;
 }
 
-function workCard(p, i) {
+function workCard(p, i, aboveFold) {
   const cover = p.cover
-    ? `<div class="wcard__shot">${img(p.cover, p.coverAlt || `${p.name} — aperçu`, 'wcard__img', i === 0)}</div>`
+    ? `<div class="wcard__shot">${img(p.cover, p.coverAlt || `${p.name} — aperçu`, 'wcard__img', { eager: aboveFold })}</div>`
     : '';
-  return `        <a class="wcard reveal" href="projet-${p.slug}.html"${i ? ` data-delay="${i * 80}"` : ''}>
+  return `        <a class="wcard${aboveFold ? '' : ' reveal'}" href="projet-${p.slug}.html"${i ? ` data-delay="${i * 80}"` : ''}>
 ${cover}
           <div class="wcard__body">
             <div class="wcard__meta"><span class="tag">${esc(p.tag)}</span><span class="dot" aria-hidden="true"></span><span>${esc(p.kind)}</span></div>
@@ -237,7 +259,7 @@ ${facts.map((f, i) => `        <div class="fact reveal"${i ? ` data-delay="${i *
         <a class="shead__link" href="projets.html">Tout voir <svg class="ico ico--16" aria-hidden="true"><use href="#i-arr"/></svg></a>
       </div>
       <div class="wgrid">
-${featured.map(workCard).join('\n')}
+${featured.map((p, i) => workCard(p, i)).join('\n')}
       </div>
       <div class="wrows">
 ${rest.slice(0, 3).map(workRow).join('\n')}
@@ -284,8 +306,9 @@ function buildWork() {
 
   <section class="band band--top">
     <div class="wrap">
+      <h2 class="sr-only">Tous les projets</h2>
       <div class="wgrid">
-${featured.map(workCard).join('\n')}
+${featured.map((p, i) => workCard(p, i, true)).join('\n')}
       </div>
       <div class="wrows">
 ${rest.map(workRow).join('\n')}
@@ -339,7 +362,7 @@ ${s.list ? `        <ul class="case__list">${s.list.map((x) => `<li>${esc(x)}</l
 ${p.galleryNote ? `      <p class="gallery__note">${esc(p.galleryNote)}</p>` : ''}
       <div class="gallery">
 ${shots.map((g, i) => `        <figure class="shot reveal"${i ? ` data-delay="${Math.min(i, 3) * 60}"` : ''}>
-          ${img(g.src, g.caption, 'shot__img')}
+          ${img(g.src, g.caption, 'shot__img', { sizes: i ? HALF : FULL })}
           <figcaption>${esc(g.caption)}</figcaption>
         </figure>`).join('\n')}
       </div>
@@ -347,7 +370,7 @@ ${shots.map((g, i) => `        <figure class="shot reveal"${i ? ` data-delay="${
   </section>` : '';
 
   const cover = p.cover ? `  <div class="wrap">
-    <figure class="case__cover reveal">${img(p.cover, p.coverAlt || `${p.name} — aperçu`, 'case__cover-img', true)}</figure>
+    <figure class="case__cover">${img(p.cover, p.coverAlt || `${p.name} — aperçu`, 'case__cover-img', { eager: true, sizes: FULL })}</figure>
   </div>` : '';
 
   const main = `  <section class="phero phero--case">
@@ -416,6 +439,7 @@ function buildAbout() {
       <div class="prose reveal">
 ${about.paragraphs.map((t) => `        <p>${esc(t)}</p>`).join('\n')}
       </div>
+      <h2 class="sr-only">Ma façon de travailler</h2>
       <div class="values">
 ${values.map((v, i) => `        <div class="value reveal"${i ? ` data-delay="${i * 80}"` : ''}>
           <h3>${esc(v.title)}</h3>
@@ -506,5 +530,29 @@ ${contact.brief.map((b, i) => `        <div class="value reveal"${i ? ` data-del
   });
 }
 
+function buildNotFound() {
+  return page({
+    file: '404.html',
+    title: `Page introuvable · ${site.name}`,
+    description: 'Cette page n\'existe pas ou a été déplacée.',
+    noindex: true,
+    main: `  <section class="phero band">
+    <div class="wrap">
+      <p class="eyebrow">Erreur 404</p>
+      <h1 class="phero__title">Cette page n'existe pas.</h1>
+      <p class="phero__lead">Elle a pu être déplacée ou renommée.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="index.html">Retour à l'accueil</a>
+        <a class="btn btn--outline" href="projets.html">Voir mes travaux</a>
+      </div>
+    </div>
+  </section>`,
+  });
+}
+
 const written = [buildIndex(), buildWork(), buildAbout(), buildContact(), ...projects.map(buildProject)];
+const urls = written.map((f) => `  <url><loc>${site.domain}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n');
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`, 'utf8');
+written.push(buildNotFound());
 console.log(`${written.length} pages générées :\n  ${written.join('\n  ')}`);

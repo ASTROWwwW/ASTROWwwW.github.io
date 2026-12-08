@@ -12,8 +12,9 @@ Tout le contenu vit dans un seul fichier, `content/site.js`. Le script
 node build.js
 ```
 
-Onze pages sont produites : l'accueil, l'index des travaux, à propos, contact,
-et une page par projet (`projet-<slug>.html`).
+Douze pages sont produites : l'accueil, l'index des travaux, à propos, contact,
+une page par projet (`projet-<slug>.html`) et la page 404. Le script écrit aussi
+`sitemap.xml` et `robots.txt`.
 
 Les fichiers `.html` de la racine sont **générés**. Les modifier à la main
 fonctionne, mais la prochaine génération les écrase : le contenu se modifie
@@ -53,8 +54,17 @@ recadrées sur l'interface et exportées en JPEG à 1440 px de large. `build.js`
 lit les dimensions réelles de chaque fichier pour réserver la place et éviter
 les sauts de mise en page au chargement.
 
+Les pages servent des WebP. Pour chaque nouvelle capture `x.jpg`, produire
+`x.webp` et `x-720.webp` (le second seulement si l'image dépasse 720 px), sinon
+`build.js` s'arrête :
+
+```bash
+ffmpeg -i x.jpg -c:v libwebp -quality 80 x.webp
+ffmpeg -i x.jpg -vf scale=720:-2:flags=lanczos -c:v libwebp -quality 80 x-720.webp
+```
+
 ## Publication
 
 `.github/workflows/deploy.yml` copie les pages, `style.css`, `noscript.css`,
-`main.js`, `fonts/` et `public/`, puis publie. La génération n'est pas relancée
+`main.js`, `robots.txt`, `sitemap.xml`, `fonts/` et `public/`, puis publie. La génération n'est pas relancée
 côté CI : c'est le HTML commité qui est mis en ligne.

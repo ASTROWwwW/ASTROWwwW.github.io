@@ -5,7 +5,7 @@ const site = {
   role: 'Développeur FiveM',
   discipline: 'Bases de serveur, interfaces en jeu et outils',
   domain: 'https://astrowwww.github.io',
-  discord: 'https://discord.gg/6gHV4xZyB',
+  discord: 'https://discord.gg/mBvJFutVhs',
   github: 'https://github.com/ASTROWwwW',
   store: 'https://agent-base.shop',
   email: 'contact@agent-base.shop',
